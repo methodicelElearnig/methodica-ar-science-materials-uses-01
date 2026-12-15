@@ -1,0 +1,23 @@
+{
+  "module": "methodica-science-materials-uses-01",
+  "target": "01",
+  "parts": [
+    "methodica-science-materials-uses-01-01",
+    "methodica-science-materials-uses-01-02",
+    "methodica-science-materials-uses-01-03",
+    "methodica-science-materials-uses-01-04",
+    "methodica-science-materials-uses-01-05",
+    "methodica-science-materials-uses-01-06",
+    "methodica-science-materials-uses-01-07"
+  ],
+  "units": 691,
+  "screens": 54,
+  "excluded": 0,
+  "sweep1_literal": 675,
+  "sweep1_normalised": 10,
+  "sweep1_miss": 6,
+  "sweep2_uncovered_total": 196,
+  "sweep2_comments": 195,
+  "sweep2_to_classify": 1,
+  "overflow_ids": []
+}

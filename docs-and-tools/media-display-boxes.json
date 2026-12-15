@@ -1,0 +1,23 @@
+{
+  "_about": "Largest box each image is DRAWN in, in 1280x710 design px (the #app canvas), measured 2026-11-29 in Chrome (getBoundingClientRect / canvas scale on every screen 0-28, ?dev=1&screen=N). reencode-media.py resizes to 2 x the box (cover rule: the larger of the two ratios), never upscales, and skips a shrink under 10 %. Absent here = natural size kept, only re-encoded: the zoom targets (test-strength / test-elasticity / test-density.jpg: MU_POPUP_PHOTO data-zoom, the overlay draws up to ~1050x582) and every file under 100 KB. s27's two photos sit in hidden scroll steps at load; their boxes are the CSS widths (.mu-ss27 .mu-ss-media--big .mu-ss-photo 540, .mu-fr-media--sami 600). The posters take their clip's box.",
+  "yarden-design.jpg":           [[470, 313]],
+  "yarden-samples.jpg":          [[488, 488]],
+  "yarden-pads-poster.jpg":      [[568, 379]],
+  "yarden-thinking-poster.jpg":  [[556, 371]],
+  "process-refining.jpg":        [[277, 277]],
+  "process-melting.jpg":         [[277, 277]],
+  "process-casting.jpg":         [[277, 277]],
+  "process-machining.jpg":       [[277, 277]],
+  "yarden-pads-done.jpg":        [[686, 457]],
+  "first-aid.jpg":               [[440, 293]],
+  "yarden-friends.jpg":          [[555, 370]],
+  "ella.jpg":                    [[440, 330]],
+  "school.jpg":                  [[1280, 636]],
+  "pit-snell.jpg":               [[400, 267]],
+  "park.jpg":                    [[453, 346]],
+  "playground.jpg":              [[1280, 636]],
+  "falling-phone.jpg":           [[540, 360]],
+  "sami-video.jpg":              [[540, 304]],
+  "sami-friends.jpg":            [[600, 400]],
+  "sami-smile.jpg":              [[1280, 636]]
+}
