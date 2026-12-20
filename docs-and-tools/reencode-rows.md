@@ -20,3 +20,11 @@
 | resize+reencode | `methodica-science-materials-uses-01-07/assets/img/sami-friends.jpg` | 223,637 | 152,961 | 1400x933 | 1200x800 | 600x400 | LANCZOS 1400x933 -> 1200x800 (2 x box 600x400); Pillow JPEG q82 progressive optimize, EXIF dropped | written |
 | reencode | `methodica-science-materials-uses-01-07/assets/img/sami-smile.jpg` | 291,621 | 229,693 | 1536x1024 | 1536x1024 | 1280x636 | Pillow JPEG q82 progressive optimize, EXIF dropped | written |
 | resize+reencode | `methodica-science-materials-uses-01-07/assets/img/sami-video.jpg` | 172,927 | 83,289 | 1400x788 | 1080x608 | 540x304 | LANCZOS 1400x788 -> 1080x608 (2 x box 540x304); Pillow JPEG q82 progressive optimize, EXIF dropped | written |
+
+## 20.12.2026 — the three Arabic images (same rule, Arabic twin)
+
+| op | file | bytes before | bytes after | px before | px after | box | parameters | verdict |
+|---|---|---|---|---|---|---|---|---|
+| reencode | `methodica-ar-science-materials-uses-01-01/assets/img/test-density.jpg` | 384,852 | 213,687 | 1536x1024 | 1536x1024 | none: native kept | Pillow JPEG q82 progressive optimize, EXIF dropped | written |
+| reencode | `methodica-ar-science-materials-uses-01-01/assets/img/test-elasticity.jpg` | 458,359 | 254,874 | 1536x1024 | 1536x1024 | none: native kept | Pillow JPEG q82 progressive optimize, EXIF dropped | written |
+| reencode | `methodica-ar-science-materials-uses-01-01/assets/img/test-strength.jpg` | 431,074 | 246,076 | 1448x1086 | 1448x1086 | none: native kept | Pillow JPEG q82 progressive optimize, EXIF dropped | written |

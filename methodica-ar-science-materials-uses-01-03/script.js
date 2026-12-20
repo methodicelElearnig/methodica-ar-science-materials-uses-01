@@ -39,6 +39,6 @@ var XAPI_EVAL_ITEMS = { '001': 1, '002': 1 };
 
 /* s14: "answer every section right to go on" - the promise is item 001's two sections. Below it, the
    forward click off s15 ends the component there (Kata recommendedAfterFail -> 02); the harder
-   question (002, s16-s17) is not shown. (s14 says three sections; s15 and the catalogue have two.) */
+   question (002, s16-s17) is not shown. (s14 says two sections since 30.11.26 - MOE QA - as s15 and the catalogue.) */
 var PART_PASS = { need: 2, sets: [['001/q1'], ['001/q2']] };
 var XAPI_STOP = { at: 15, need: PART_PASS.need, sets: PART_PASS.sets };

@@ -5647,8 +5647,5 @@ p[data-hang] .mu-eq, p[data-hang] .fraction { text-indent: 0; }
 .quiz-hint { left: 281px; }
 /* flag button hover label: ONE line under the icon (the Hebrew box is 80px wide, the Arabic text is wider) */
 .flag-btn-label { width: auto; white-space: nowrap; }
-/* deck 55 graph cards (S42): the Hebrew caption is broken by hand into 3 lines (nowrap + <br>); the Arabic caption has no <br>, so let it wrap inside the card */
-.quiz-screen:has(.rv3-opt55-mark) .if3-imgopt-label { white-space: normal; }
-.quiz-screen:has(.rv3-opt55-mark) .scq-opt { flex: 0 0 238px; width: 238px; box-sizing: border-box; }
 /* narrated stems: the Hebrew lines are nowrap (deck breaks); the longer Arabic lines ran out of the 688px column and were clipped on the left */
 .mu-popup .quiz-stem p:has(.tra-nl), .mu-popup .quiz-stem p:has(.tra-nl) .tra-nl { white-space: normal; }

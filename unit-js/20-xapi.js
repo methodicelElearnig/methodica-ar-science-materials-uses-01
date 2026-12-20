@@ -52,8 +52,9 @@ function xapiQ(suffix, qKey){
    try/catch, so a reporting failure cannot corrupt the score) and read when the component
    'completed' is assembled. The library's own aggregate is an all-correct AND, which would
    report success:false for any partial pass, so a component that needs a partial score supplies
-   its result explicitly. The two open questions of component 01 ('001/q1' the hook, '005/q1' the
-   planning stage) are written too, and never read by a score (XAPI_OPEN, 70-platform.js). */
+   its result explicitly. (This unit has no open question that reports: the s20 free-text box of
+   component 04 is not graded and not reported. The XAPI_OPEN note copied here earlier described
+   liquid-uses-01 - guide §9, 01.12.26.) */
 var XAPI_Q_RESULTS = {};
 function xapiCorrectCount(){ return Object.keys(XAPI_Q_RESULTS).filter(function(k){ return XAPI_Q_RESULTS[k]; }).length; }
 
@@ -262,10 +263,14 @@ function xapiQMeta(suffix, qKey) {
 var XAPI_SEP_LIST = '[,]', XAPI_SEP_PAIR = '[.]';
 var _XAPI_DELIMS = /\[,\]|\[\.\]|\[:\]/g;
 
+/* Arabic twin (20.12.26, as methodica-ar-math-func-algebric-01): the invisible bidi marks (ALM, ZWSP..RLM,
+   embeddings, isolates, BOM) never reach a response (guide §6.3c rule 5) - the answers mix Arabic with
+   Latin (HDPE / PP / PC). Both classes are written as \u escapes: no Hebrew characters in the Arabic package. */
+var _XAPI_BIDI = /[\u061c\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g;
 function _xapiNorm(s) {
   s = String(s == null ? '' : s);
   if (s.normalize) s = s.normalize('NFC');
-  return s.replace(/[׳’ʼ]/g, "'").replace(/\s+/g, ' ').trim();
+  return s.replace(_XAPI_BIDI, '').replace(/[\u05f3’ʼ]/g, "'").replace(/\s+/g, ' ').trim();
 }
 /* learner-typed text: the delimiters cannot be escaped in xAPI, so they are blanked */
 function _xapiFree(s) { return _xapiNorm(s).replace(_XAPI_DELIMS, ' ').replace(/\s+/g, ' ').trim(); }

@@ -84,7 +84,7 @@ function submitReport() {
   body.append('entry.2070680092', reportComponentId());
   body.append('entry.1555704258', where.item);
   body.append('entry.1671046914', where.page);
-  body.append('entry.1179822443', ({technical:'תקלה טכנית או שמשהו לא עובד',unclear:'משהו לא ברור לי',other:'אחר'})[typeSel.value]);
+  body.append('entry.1179822443', /* the Hebrew option text: the form's answer sheet is shared by all of 720 (REPORT_TYPE_HE) */ ({technical:'\u05ea\u05e7\u05dc\u05d4 \u05d8\u05db\u05e0\u05d9\u05ea \u05d0\u05d5 \u05e9\u05de\u05e9\u05d4\u05d5 \u05dc\u05d0 \u05e2\u05d5\u05d1\u05d3',unclear:'\u05de\u05e9\u05d4\u05d5 \u05dc\u05d0 \u05d1\u05e8\u05d5\u05e8 \u05dc\u05d9',other:'\u05d0\u05d7\u05e8'})[typeSel.value]);
   body.append('entry.806447525', textVal);
   fetch(REPORT_FORM_ACTION, { method: 'POST', mode: 'no-cors', body: body })
     .catch(function (e) { console.error('[Report] send failed', e); });

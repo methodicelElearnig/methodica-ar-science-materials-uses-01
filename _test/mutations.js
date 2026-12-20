@@ -49,7 +49,7 @@ const M = [
     from: "  1025: ['001', 'q1'],\n  1026: ['001', 'q2'],", to: "  1025: ['001', 'q2'],\n  1026: ['001', 'q1'],",
     run: ['verify-metadata.js'], expect: 'FAIL' },
   { name: 'an option order drifts from the catalogue', file: 'unit-js/questions.js',
-    from: "options: [ { id: 'a', html: 'מירית' }, { id: 'b', html: 'ליאו' }", to: "options: [ { id: 'b', html: 'ליאו' }, { id: 'a', html: 'מירית' }",
+    from: "options: [ { id: 'a', html: 'مروة' }, { id: 'b', html: 'أمجد' }", to: "options: [ { id: 'b', html: 'أمجد' }, { id: 'a', html: 'مروة' }",
     run: ['verify-metadata.js'], expect: 'FAIL' },
   { name: 'the 02 pass line moved', file: C1 + '02/script.js',
     from: 'var PART_PASS = { need: 3,', to: 'var PART_PASS = { need: 2,',
