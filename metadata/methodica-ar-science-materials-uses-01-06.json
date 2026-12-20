@@ -43,7 +43,34 @@
             "القدرة على امتصاص الضربات",
             "مقاومة الماء",
             "مقاومة التآكل"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "القدرة على امتصاص الضربات[,]مقاومة الماء[,]مقاومة التآكل"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "القدرة على امتصاص الضربات",
+                "description": "القدرة على امتصاص الضربات"
+              },
+              {
+                "id": "مقاومة الماء",
+                "description": "مقاومة الماء"
+              },
+              {
+                "id": "شفافية عالية",
+                "description": "شفافية عالية"
+              },
+              {
+                "id": "التوصيل الكهربائي",
+                "description": "التوصيل الكهربائي"
+              },
+              {
+                "id": "مقاومة التآكل",
+                "description": "مقاومة التآكل"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/science/materials-uses/01/methodica-ar-science-materials-uses-01-06/methodica-ar-science-materials-uses-01-06-001/q2",
@@ -74,7 +101,40 @@
               "source": "مقاومة التآكل",
               "target": "نسبة مساحة الأرضية التي بقيت سليمة بعد 5 أسابيع"
             }
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "القدرة على امتصاص الضربات[.]نسبة الطاقة التي امتصّتها الأرضية عند الضربة[,]مقاومة الماء[.]نسبة الماء الذي امتصّته المادة[,]مقاومة التآكل[.]نسبة مساحة الأرضية التي بقيت سليمة بعد 5 أسابيع"
+          ],
+          "xapiInteractionComponents": {
+            "source": [
+              {
+                "id": "القدرة على امتصاص الضربات",
+                "description": "القدرة على امتصاص الضربات"
+              },
+              {
+                "id": "مقاومة الماء",
+                "description": "مقاومة الماء"
+              },
+              {
+                "id": "مقاومة التآكل",
+                "description": "مقاومة التآكل"
+              }
+            ],
+            "target": [
+              {
+                "id": "نسبة مساحة الأرضية التي بقيت سليمة بعد 5 أسابيع",
+                "description": "نسبة مساحة الأرضية التي بقيت سليمة بعد 5 أسابيع"
+              },
+              {
+                "id": "نسبة الطاقة التي امتصّتها الأرضية عند الضربة",
+                "description": "نسبة الطاقة التي امتصّتها الأرضية عند الضربة"
+              },
+              {
+                "id": "نسبة الماء الذي امتصّته المادة",
+                "description": "نسبة الماء الذي امتصّته المادة"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/science/materials-uses/01/methodica-ar-science-materials-uses-01-06/methodica-ar-science-materials-uses-01-06-001/q3",
@@ -88,7 +148,30 @@
           ],
           "correctAnswers": [
             "البلاط البلاستيكي"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "البلاط البلاستيكي"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "المطّاط",
+                "description": "المطّاط"
+              },
+              {
+                "id": "العشب الاصطناعي",
+                "description": "العشب الاصطناعي"
+              },
+              {
+                "id": "البلاط البلاستيكي",
+                "description": "البلاط البلاستيكي"
+              },
+              {
+                "id": "لا يمكن معرفة ذلك من الرسم البياني",
+                "description": "لا يمكن معرفة ذلك من الرسم البياني"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/science/materials-uses/01/methodica-ar-science-materials-uses-01-06/methodica-ar-science-materials-uses-01-06-001/q4",
@@ -101,7 +184,26 @@
           ],
           "correctAnswers": [
             "المطّاط"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "المطّاط"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "البلاط البلاستيكي",
+                "description": "البلاط البلاستيكي"
+              },
+              {
+                "id": "العشب الاصطناعي",
+                "description": "العشب الاصطناعي"
+              },
+              {
+                "id": "المطّاط",
+                "description": "المطّاط"
+              }
+            ]
+          }
         }
       ]
     }

@@ -40,7 +40,30 @@
           ],
           "correctAnswers": [
             "دراسة خصائص موادّ مختلفة واختيار ما يلائم متطلّبات المنتج"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "دراسة خصائص موادّ مختلفة واختيار ما يلائم متطلّبات المنتج"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "اختيار المادة الأكثر صلابةً، لتكون الواقيات قوية والمنتج عالي الجودة ومتينًا",
+                "description": "اختيار المادة الأكثر صلابةً، لتكون الواقيات قوية والمنتج عالي الجودة ومتينًا"
+              },
+              {
+                "id": "اختيار المادة الأكثر مرونةً، حتى لا تعيق الواقيات الحركة وتكون مريحة",
+                "description": "اختيار المادة الأكثر مرونةً، حتى لا تعيق الواقيات الحركة وتكون مريحة"
+              },
+              {
+                "id": "دراسة خصائص موادّ مختلفة واختيار ما يلائم متطلّبات المنتج",
+                "description": "دراسة خصائص موادّ مختلفة واختيار ما يلائم متطلّبات المنتج"
+              },
+              {
+                "id": "اختيار مواد خفيفة قدر الإمكان، حتى لا تثقل الواقيات حركة المتزلّجين",
+                "description": "اختيار مواد خفيفة قدر الإمكان، حتى لا تثقل الواقيات حركة المتزلّجين"
+              }
+            ]
+          }
         }
       ]
     },
@@ -68,7 +91,38 @@
             "الصلابة",
             "التوصيل الكهربائي",
             "المرونة"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "القوة[,]الصلابة[,]التوصيل الكهربائي[,]المرونة"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "الجمال",
+                "description": "الجمال"
+              },
+              {
+                "id": "القوة",
+                "description": "القوة"
+              },
+              {
+                "id": "الصلابة",
+                "description": "الصلابة"
+              },
+              {
+                "id": "التوصيل الكهربائي",
+                "description": "التوصيل الكهربائي"
+              },
+              {
+                "id": "المظهر الفاخر",
+                "description": "المظهر الفاخر"
+              },
+              {
+                "id": "المرونة",
+                "description": "المرونة"
+              }
+            ]
+          }
         }
       ]
     },
@@ -98,7 +152,26 @@
           ],
           "correctAnswers": [
             "بولي إيثيلين صلب (HDPE)"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "بولي إيثيلين صلب (HDPE)"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "بولي إيثيلين صلب (HDPE)",
+                "description": "بولي إيثيلين صلب (HDPE)"
+              },
+              {
+                "id": "بولي بروبيلين (PP)",
+                "description": "بولي بروبيلين (PP)"
+              },
+              {
+                "id": "بولي كربونات (PC)",
+                "description": "بولي كربونات (PC)"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/science/materials-uses/01/methodica-ar-science-materials-uses-01-01/methodica-ar-science-materials-uses-01-01-004/q2",
@@ -111,7 +184,26 @@
           ],
           "correctAnswers": [
             "المطّاط"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "المطّاط"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "المطّاط",
+                "description": "المطّاط"
+              },
+              {
+                "id": "السيليكون",
+                "description": "السيليكون"
+              },
+              {
+                "id": "القماش المرن",
+                "description": "القماش المرن"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/science/materials-uses/01/methodica-ar-science-materials-uses-01-01/methodica-ar-science-materials-uses-01-01-004/q3",
@@ -124,7 +216,26 @@
           ],
           "correctAnswers": [
             "بولي بروبيلين (PP)"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "بولي بروبيلين (PP)"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "بولي إيثيلين صلب (HDPE)",
+                "description": "بولي إيثيلين صلب (HDPE)"
+              },
+              {
+                "id": "بولي بروبيلين (PP)",
+                "description": "بولي بروبيلين (PP)"
+              },
+              {
+                "id": "بولي كربونات (PC)",
+                "description": "بولي كربونات (PC)"
+              }
+            ]
+          }
         }
       ]
     },

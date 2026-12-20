@@ -40,7 +40,30 @@
           ],
           "correctAnswers": [
             "لا يمكن الجزم، لأنه يجب فحص خصائص الموادّ قبل الاختيار"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "لا يمكن الجزم، لأنه يجب فحص خصائص الموادّ قبل الاختيار"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "الزجاج، لأنّه شفّاف ويتيح رؤية المعدّات داخل الخزانة",
+                "description": "الزجاج، لأنّه شفّاف ويتيح رؤية المعدّات داخل الخزانة"
+              },
+              {
+                "id": "البلاستيك الشفّاف، لأنّه قد يتحمّل اصطدام الكرات به",
+                "description": "البلاستيك الشفّاف، لأنّه قد يتحمّل اصطدام الكرات به"
+              },
+              {
+                "id": "الفولاذ، لأنّه يتحمّل الاصطدامات ويحمي الخزانة من الكرات",
+                "description": "الفولاذ، لأنّه يتحمّل الاصطدامات ويحمي الخزانة من الكرات"
+              },
+              {
+                "id": "لا يمكن الجزم، لأنه يجب فحص خصائص الموادّ قبل الاختيار",
+                "description": "لا يمكن الجزم، لأنه يجب فحص خصائص الموادّ قبل الاختيار"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/science/materials-uses/01/methodica-ar-science-materials-uses-01-02/methodica-ar-science-materials-uses-01-02-001/q2",
@@ -55,7 +78,30 @@
           "correctAnswers": [
             "تطبيق قوة أو شدّ على المادة وفحص متى تتشوّه أو تنكسر",
             "فحص نسبة الضوء الذي يمرّ عبر المادة"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "تطبيق قوة أو شدّ على المادة وفحص متى تتشوّه أو تنكسر[,]فحص نسبة الضوء الذي يمرّ عبر المادة"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "خدش سطح المادة وفحص ما إذا كانت تترك عليه علامة",
+                "description": "خدش سطح المادة وفحص ما إذا كانت تترك عليه علامة"
+              },
+              {
+                "id": "تطبيق قوة أو شدّ على المادة وفحص متى تتشوّه أو تنكسر",
+                "description": "تطبيق قوة أو شدّ على المادة وفحص متى تتشوّه أو تنكسر"
+              },
+              {
+                "id": "قياس كتلة وحجم المادة لحساب كثافتها",
+                "description": "قياس كتلة وحجم المادة لحساب كثافتها"
+              },
+              {
+                "id": "فحص نسبة الضوء الذي يمرّ عبر المادة",
+                "description": "فحص نسبة الضوء الذي يمرّ عبر المادة"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/science/materials-uses/01/methodica-ar-science-materials-uses-01-02/methodica-ar-science-materials-uses-01-02-001/q3",
@@ -67,7 +113,11 @@
           ],
           "correctAnswers": [
             "false"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "false"
+          ],
+          "xapiInteractionComponents": null
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/science/materials-uses/01/methodica-ar-science-materials-uses-01-02/methodica-ar-science-materials-uses-01-02-001/q4",
@@ -79,7 +129,11 @@
           ],
           "correctAnswers": [
             "true"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "true"
+          ],
+          "xapiInteractionComponents": null
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/science/materials-uses/01/methodica-ar-science-materials-uses-01-02/methodica-ar-science-materials-uses-01-02-001/q5",
@@ -92,7 +146,26 @@
           ],
           "correctAnswers": [
             "بولي كربونات"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "بولي كربونات"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "بولي إيثيلين",
+                "description": "بولي إيثيلين"
+              },
+              {
+                "id": "بولي كربونات",
+                "description": "بولي كربونات"
+              },
+              {
+                "id": "زجاج",
+                "description": "زجاج"
+              }
+            ]
+          }
         }
       ]
     }

@@ -38,7 +38,11 @@
           ],
           "correctAnswers": [
             "false"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "false"
+          ],
+          "xapiInteractionComponents": null
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/science/materials-uses/01/methodica-ar-science-materials-uses-01-07/methodica-ar-science-materials-uses-01-07-001/q2",
@@ -51,7 +55,26 @@
           ],
           "correctAnswers": [
             "السيليكون"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "السيليكون"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "البلاستيك الصلب",
+                "description": "البلاستيك الصلب"
+              },
+              {
+                "id": "البلاستيك المرن",
+                "description": "البلاستيك المرن"
+              },
+              {
+                "id": "السيليكون",
+                "description": "السيليكون"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/science/materials-uses/01/methodica-ar-science-materials-uses-01-07/methodica-ar-science-materials-uses-01-07-001/q3",
@@ -65,7 +88,30 @@
           ],
           "correctAnswers": [
             "التشغيل بنزع الرقائق"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "التشغيل بنزع الرقائق"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "التشغيل بنزع الرقائق",
+                "description": "التشغيل بنزع الرقائق"
+              },
+              {
+                "id": "الصهر",
+                "description": "الصهر"
+              },
+              {
+                "id": "الصبّ",
+                "description": "الصبّ"
+              },
+              {
+                "id": "التقطير",
+                "description": "التقطير"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/science/materials-uses/01/methodica-ar-science-materials-uses-01-07/methodica-ar-science-materials-uses-01-07-001/q4",
@@ -78,7 +124,26 @@
           ],
           "correctAnswers": [
             "لينا"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "لينا"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "لينا",
+                "description": "لينا"
+              },
+              {
+                "id": "سليم",
+                "description": "سليم"
+              },
+              {
+                "id": "رامي",
+                "description": "رامي"
+              }
+            ]
+          }
         }
       ]
     }

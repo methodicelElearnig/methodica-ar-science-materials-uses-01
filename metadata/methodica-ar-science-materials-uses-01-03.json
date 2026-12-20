@@ -42,7 +42,30 @@
           ],
           "correctAnswers": [
             "أمجد"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "أمجد"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "مروة",
+                "description": "مروة"
+              },
+              {
+                "id": "أمجد",
+                "description": "أمجد"
+              },
+              {
+                "id": "رائد",
+                "description": "رائد"
+              },
+              {
+                "id": "شادي",
+                "description": "شادي"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/science/materials-uses/01/methodica-ar-science-materials-uses-01-03/methodica-ar-science-materials-uses-01-03-001/q2",
@@ -56,7 +79,30 @@
           ],
           "correctAnswers": [
             "ستكون هناك حاجة لتسخينها أكثر في مرحلة الصهر"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "ستكون هناك حاجة لتسخينها أكثر في مرحلة الصهر"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "يمكن الاستغناء عن مرحلة الصهر",
+                "description": "يمكن الاستغناء عن مرحلة الصهر"
+              },
+              {
+                "id": "ستكون هناك حاجة لتسخينها أكثر في مرحلة الصهر",
+                "description": "ستكون هناك حاجة لتسخينها أكثر في مرحلة الصهر"
+              },
+              {
+                "id": "ستنصهر بسرعة أكبر في مرحلة الصهر",
+                "description": "ستنصهر بسرعة أكبر في مرحلة الصهر"
+              },
+              {
+                "id": "ستشتعل في مرحلة الصهر",
+                "description": "ستشتعل في مرحلة الصهر"
+              }
+            ]
+          }
         }
       ]
     },
@@ -78,7 +124,26 @@
           ],
           "correctAnswers": [
             "خيط أكريليك"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "خيط أكريليك"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "صوف طبيعي",
+                "description": "صوف طبيعي"
+              },
+              {
+                "id": "خيط مخملي",
+                "description": "خيط مخملي"
+              },
+              {
+                "id": "خيط أكريليك",
+                "description": "خيط أكريليك"
+              }
+            ]
+          }
         },
         {
           "questionId": "https://lomdot.education.gov.il/metodica/720/ar/science/materials-uses/01/methodica-ar-science-materials-uses-01-03/methodica-ar-science-materials-uses-01-03-002/q2",
@@ -95,7 +160,30 @@
             "غسل وتجفيف العيّنة",
             "قياس طول عيّنة الخيط بعد الغسيل والتجفيف",
             "المقارنة بين طول الخيط قبل الغسيل وطوله بعد الغسيل"
-          ]
+          ],
+          "correctXapiResponsesPattern": [
+            "قياس طول عيّنة الخيط قبل الغسيل[,]غسل وتجفيف العيّنة[,]قياس طول عيّنة الخيط بعد الغسيل والتجفيف[,]المقارنة بين طول الخيط قبل الغسيل وطوله بعد الغسيل"
+          ],
+          "xapiInteractionComponents": {
+            "choices": [
+              {
+                "id": "قياس طول عيّنة الخيط بعد الغسيل والتجفيف",
+                "description": "قياس طول عيّنة الخيط بعد الغسيل والتجفيف"
+              },
+              {
+                "id": "قياس طول عيّنة الخيط قبل الغسيل",
+                "description": "قياس طول عيّنة الخيط قبل الغسيل"
+              },
+              {
+                "id": "المقارنة بين طول الخيط قبل الغسيل وطوله بعد الغسيل",
+                "description": "المقارنة بين طول الخيط قبل الغسيل وطوله بعد الغسيل"
+              },
+              {
+                "id": "غسل وتجفيف العيّنة",
+                "description": "غسل وتجفيف العيّنة"
+              }
+            ]
+          }
         }
       ]
     }
