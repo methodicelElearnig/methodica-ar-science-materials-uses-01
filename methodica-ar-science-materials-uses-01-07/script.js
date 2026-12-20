@@ -1,18 +1,18 @@
 'use strict';
-/* methodica-science-materials-uses-01-07 - רכיב 7 מתוך 7 · שאלות הערכה (שאלת שיא ב) · שקופיות 46-51. CONFIGURATION ONLY.
+/* methodica-ar-science-materials-uses-01-07 - רכיב 7 מתוך 7 · שאלות הערכה (שאלת שיא ב) · שקופיות 46-51. CONFIGURATION ONLY.
    The unit's last component: next = null. */
-window.PART_CONFIG = { start: 26, end: 28, next: null, prev: "../methodica-science-materials-uses-01-06/" };
+window.PART_CONFIG = { start: 26, end: 28, next: null, prev: "../methodica-ar-science-materials-uses-01-06/" };
 
-var COMPONENT_SLUG = 'methodica-science-materials-uses-01-07';
+var COMPONENT_SLUG = 'methodica-ar-science-materials-uses-01-07';
 var COMPONENT_ID = 7;
 
 /* ═══════════════════ xAPI (720) - this component's configuration ═══════════════════ */
 
-var XAPI_COMP_SLUG     = 'methodica-science-materials-uses-01-07';
+var XAPI_COMP_SLUG     = 'methodica-ar-science-materials-uses-01-07';
 var XAPI_COMP_ID       = XAPI_ID_PREFIX + XAPI_COMP_SLUG + '/';     // must equal metadata `id`
-var XAPI_METADATA_FILE = '../metadata/methodica-science-materials-uses-01-07.json';
+var XAPI_METADATA_FILE = '../metadata/methodica-ar-science-materials-uses-01-07.json?v=2026122001ar';   // ?v= = the pages' (guide §9, 14.12.26)
 
-/* ═══════════════════ the catalogue map (metadata/methodica-science-materials-uses-01-07.json) ═══════════════════
+/* ═══════════════════ the catalogue map (metadata/methodica-ar-science-materials-uses-01-07.json) ═══════════════════
    Read by the platform layer (../unit-js/20-xapi.js, 70-platform.js) at CALL time. `var`, never
    const/let: the shared layer reads these through typeof guards. docs-and-tools/CATALOGUE-MAP.md;
    _test/verify-metadata.js holds every entry against the catalogue. A component's opening screen

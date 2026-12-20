@@ -2,7 +2,7 @@
  * stylesheet (or markup) edit changes nothing the learner can see. A TOOL, not a pass/fail suite:
  * take a snapshot before the edit, one after, and diff them. Copied from
  * methodica-math-proportion-03 (2026-11-11; character-materials-02: `custom` entries are skipped) and used for this unit's styles.css prune
- * (docs-and-tools/prune-css.js); copied to methodica-science-materials-uses-01 on 2026-11-29 for the same prune. Drives single, multi, dropdown, dnd and value-input questions;
+ * (docs-and-tools/prune-css.js); copied to methodica-ar-science-materials-uses-01 on 2026-11-29 for the same prune. Drives single, multi, dropdown, dnd and value-input questions;
  * a statement question gets a check with nothing picked. Needs puppeteer-core (NODE_PATH, as jsdom).
  *
  *   node _test/css-snapshot.js <out.json> [repoRoot]      (COMPS=<regex> limits the components,

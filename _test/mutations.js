@@ -1,4 +1,4 @@
-/* ═══════════════════ mutations - methodica-science-materials-uses-01 ═══════════════════
+/* ═══════════════════ mutations - methodica-ar-science-materials-uses-01 ═══════════════════
    NOT DEPLOYED. Negative tests (ADDING-REPORTING-AND-RESUME §10.4): each mutation breaks ONE thing
    in the real source, runs the suite that should notice, and requires it to FAIL with the expected
    tag. Every file is restored byte for byte afterwards (also on a crash).
@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
-const C1 = 'methodica-science-materials-uses-01-';
+const C1 = 'methodica-ar-science-materials-uses-01-';
 
 const M = [
   /* ── reporting ── */
@@ -64,7 +64,7 @@ const M = [
     from: "    try { onQuizHint(screen); }", to: "    try { void 0; }",
     run: ['verify-report.js', 'hint'], expect: ':hint]' },
   { name: 'the component id drifts', file: C1 + '05/script.js',
-    from: "var XAPI_COMP_SLUG     = 'methodica-science-materials-uses-01-05';", to: "var XAPI_COMP_SLUG     = 'methodica-science-materials-uses-01-5';",
+    from: "var XAPI_COMP_SLUG     = 'methodica-ar-science-materials-uses-01-05';", to: "var XAPI_COMP_SLUG     = 'methodica-ar-science-materials-uses-01-5';",
     run: ['verify-metadata.js'], expect: 'XAPI_COMP_ID = metadata id' },
 
   /* ── resume (2026-11-29) ── */

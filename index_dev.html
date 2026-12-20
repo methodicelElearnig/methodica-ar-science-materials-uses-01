@@ -82,7 +82,7 @@ function url(comp) {
   if ($('devnav').checked) q.push('dev=1');
   if ($('stub').checked) q.push('xapiLib=../_test/xapi-720-l.js');
   if ($('reset').checked) q.push('resetState=1');
-  return 'methodica-science-materials-uses-01-' + comp + '/index.html' + (q.length ? '?' + q.join('&') : '');
+  return 'methodica-ar-science-materials-uses-01-' + comp + '/index.html' + (q.length ? '?' + q.join('&') : '');
 }
 function load(comp, thenScreen) {
   ready = false; want = thenScreen; loadedComp = comp;

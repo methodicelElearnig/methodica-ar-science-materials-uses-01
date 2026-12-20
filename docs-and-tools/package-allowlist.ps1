@@ -24,7 +24,7 @@
     Copied 2026-11-11 from methodica-math-percent-07 (itself from percent-05 / ratio-04 / ratio-01 35648a6).
     Copied 2026-11-16 to methodica-science-character-materials-02 from methodica-science-liquid-uses-01.
     Copied 2026-11-26 to methodica-science-temp-volume-01 from character-materials-02.
-    Copied 2026-11-29 to methodica-science-materials-uses-01 from temp-volume-01; changes: no applets/
+    Copied 2026-11-29 to methodica-ar-science-materials-uses-01 from temp-volume-01; changes: no applets/
     (a component folder ships index.html, script.js and its own assets/ - img, video, audio), and
     translations/ (the XLF export and its reports) is excluded by name.
     It ships metadata/, unit-js/, unit-css/styles.css and unit-assets/ (fonts, the shared clips, the
@@ -60,7 +60,7 @@ $UnitDirs = @{
 # Inside a component folder: these files, plus everything under assets/.
 $ComponentFiles = @('index.html', 'script.js')
 $ComponentDirs  = @('assets')
-$ComponentGlob  = 'methodica-science-*-[0-9][0-9]'
+$ComponentGlob  = 'methodica-ar-science-*-[0-9][0-9]'   # Arabic twin (20.12.26): the Hebrew glob would match no folder and ship no component
 
 # ── Hygiene: if any of these turn up INSIDE a package, it is unsafe to upload ──
 $SecretPatterns = @('*key*', '*.ps1', '*.log', '*.py', '*.pptx', 'index_dev.html', 'README.md', 'CLAUDE.md', '.deckignore', '.git*', '_*')

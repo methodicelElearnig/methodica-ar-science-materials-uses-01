@@ -1,4 +1,4 @@
-/* ═══════════════════ resume-flow - methodica-science-materials-uses-01 ═══════════════════
+/* ═══════════════════ resume-flow - methodica-ar-science-materials-uses-01 ═══════════════════
    NOT DEPLOYED. Across a reload (a second boot carrying the first one's sessionStorage, where the
    stub keeps the state document and the statement log): what every kind of stateful screen SHOWS
    before and after - single / multi / hotspot / dropdown / statement / drag questions pending, on

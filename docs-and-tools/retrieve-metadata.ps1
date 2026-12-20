@@ -113,7 +113,7 @@ $LogFile = Join-Path $PSScriptRoot 'retrieve-metadata.log'
 # ── (2) PER-UNIT — usually fine as-is ───────────────────────────────────────
 # Which language to unwrap the unit's title object with:
 #   { "Hebrew": "מדידת מסה" } -> "מדידת מסה".
-$TitleLangKey = 'he'   # 2026-11-26: Kata's title key is the ISO code (send-metadata.ps1 sends 'he'); 'Hebrew' gave a false drift warning
+$TitleLangKey = 'ar'   # Arabic twin (20.12.26): the parent unit's title is { he, ar } in Kata (KATA-API.md "Unit titles")
 # Value written to each component's `manufacture`.
 # ⚠️ CHANGED FOR percent-02 (was 'methodica', inherited from scale-01).
 # `manufacture` is a v2.4 field. The 720 standard v2.5 §2.6 renamed it to
@@ -132,7 +132,9 @@ $Manufacture = $null
 # It arrived here pointing at math/percent/02, which is where this script was copied
 # from. In practice it is the THIRD fallback and is not reached while components carry
 # an IRI uniqueKey, so the wrong value never surfaced — which is exactly why it sat.
-if (-not $IdBase) { $IdBase = 'https://lomdot.education.gov.il/metodica/720active/science/materials-uses/01' }   # methodica-science-materials-uses-01 (2026-11-29; was character-materials-02's) (2026-11-16; tools from methodica-science-liquid-uses-01)
+# Arabic twin (20.12.26): Arabic components live INSIDE the Hebrew unit — pass -UnitKey methodica-science-materials-uses-01
+# (a methodica-ar-… key is a 404) and keep only the methodica-ar-science-materials-uses-01-0N components from the result.
+if (-not $IdBase) { $IdBase = 'https://lomdot.education.gov.il/metodica/720/ar/science/materials-uses/01' }   # = XAPI_ID_PREFIX in unit-js/10-identity.js (was the Hebrew 720active prefix until 20.12.26)
 # The authored metadata/ that KATA is audited against (override with -MetadataDir,
 # or pass '' to skip). Not bound to $OutDir: the point is to compare the catalogue
 # with what we MEANT to publish, not with a previous retrieval of itself.

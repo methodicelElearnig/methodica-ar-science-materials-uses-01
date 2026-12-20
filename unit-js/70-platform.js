@@ -1,6 +1,6 @@
 'use strict';
 /* ═══════════════════════════════════════════════════════════════════
-   methodica-science-materials-uses-01 - platform glue: xAPI reporting (+ resume seams) on the 720-core engine.
+   methodica-ar-science-materials-uses-01 - platform glue: xAPI reporting (+ resume seams) on the 720-core engine.
 
    The platform files (10-identity / 20-xapi / 40-resume / 50-loader / 90-boot) are
    methodica-science-character-materials-02's (2026-11-29; live since 16.11, the same files
@@ -222,7 +222,7 @@ function endComponentAtStop() {
   flushResumeSave();
 }
 
-function partResultKey() { return 'methodica_science_materials_uses_01_c' + currentPartSlug().slice(-2) + '_result'; }
+function partResultKey() { return 'methodica_ar_science_materials_uses_01_c' + currentPartSlug().slice(-2) + '_result'; }
 
 /* engine.js goTo() calls this instead of hopping when n leaves [PART_FIRST, PART_LAST].
    Forward off the end screen = the learner's last click: report the component, disable the button,
