@@ -14,6 +14,7 @@
 | `drive.js` | The scripted learner (page handlers only: videos end, scratch, hub, flip cards, embedded questions, the lines, the s20 box). |
 | `kata-patterns.json` | The Arabic `correctXapiResponsesPattern` of the 24 questions, built 20.12.2026 by Kata's rule (`docs-and-tools/patterns-by-rule.py`; the rule rebuilt the Hebrew Kata 24/24). After the Kata send: refresh from Kata (`retrieve-metadata.ps1 -UnitKey methodica-science-materials-uses-01 -KeepRaw`). |
 | `verify-arabic.js` | The twin: no Hebrew outside comments in shipped code, `\u` escapes only where they never render, `lang="ar"`, the Arabic ids / keys / metadata, the Arabic media are not the Hebrew bytes, and every booted page (all screens, attributes) free of Hebrew. |
+| `kata-rounds/` | The live Kata round scripts of 20.12.2026: `make-rounds.js` → `rounds/` (17) and `rounds-slow4g/` (2), learners `VADIM-QA-SMU01-AR…-1220`, the learner = `drive.js`. Played with `kata-probe.mjs` against the live drafts: 17/17 + 2/2 PASS, 46/46 correct answers = Kata (results in `../../kata-rounds/2026-12-20/`). A re-run needs NEW learner ids (change `DAY`). |
 | `xapi-720-l.js`, `xapi-720-k.js` | Local stand-ins for the CDN library (sessionStorage). Browser: `?xapiLib=../_test/xapi-720-l.js` on localhost. |
 
 ## Running
