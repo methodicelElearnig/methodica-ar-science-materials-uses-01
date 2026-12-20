@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-store">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اعتبارات اختيار المادة (هدف 15)</title>
+<!-- The shared xAPI library is fetched by unit-js/50-loader.js from the end of the body, after the parser
+     has queued the page's media; preloading it from the head puts it FIRST in the queue
+     (BOOT-AND-RESUME-HARDENING §2.3). The href must equal what 50-loader.js builds (no ?v=, no
+     crossorigin) or the browser fetches it twice; the letter changes together with LIB720 there. -->
+<link rel="preload" as="script" fetchpriority="high" href="https://lomdot.education.gov.il/metodica/720active/common/xapiwrapper.min.js">
+<link rel="preload" as="script" fetchpriority="high" href="https://lomdot.education.gov.il/metodica/720active/common/xapi-720-l.js">
+<link rel="preconnect" href="https://kata.cet.ac.il">
+<link rel="stylesheet" href="../unit-assets/fonts/fonts.css?v=2026122001ar">
+  <link rel="stylesheet" href="../unit-css/styles.css?v=2026122001ar">
+</head>
+<body data-subject-theme="science">
+<!-- Boot cover (Documentation/reporting-and-resume §8.11). A SIBLING of #stage, not inside the
+     scaled #app, inline-styled so a stale stylesheet cannot leave it useless. It hides the first
+     screen until the resume decision is known; 40-resume.js dropBootCover() removes it from every
+     exit path of 50-loader.js. The inline net below needs no other file: it lifts the cover
+     after 800ms - or, while a restore may be in flight (window.__resumeInFlight), waits for it up
+     to a hard 6s ceiling (the science family's). -->
+<div id="boot-cover" style="position:fixed;inset:0;z-index:9999;background:#fff"></div>
+<script>
+(function () {
+  /* A Kata launch (registration in the query) may have a document to restore: raise the flag HERE,
+     before any script is fetched. bootXAPI raises it too, but from the last script tag, which on a
+     cold cache arrives after the 800 ms below. Without a registration (local, dev) the 800 ms
+     behaviour is unchanged. */
+  if (/[?&]registration=/.test(location.search)) window.__resumeInFlight = true;
+  var t0 = Date.now();
+  function tick() {
+    var c = document.getElementById('boot-cover');
+    if (!c || !c.parentNode) return;
+    if (window.__resumeInFlight && Date.now() - t0 < 6000) { setTimeout(tick, 100); return; }
+    c.parentNode.removeChild(c);
+  }
+  setTimeout(tick, 800);
+})();
+</script>
+<div id="stage">
+<div id="app">
+  
+  <!-- Report/issue flag - the APPROVED chrome, copied verbatim from
+       shared/720-core/chrome/chrome-snippets.html. Do not restyle, do not
+       rebuild. The old PNG pair is gone: its hover export was a stale
+       SCIENCE-mode render (#019DE5), which is what made hover look wrong in
+       a maths unit. The glyph is live SVG driven by currentColor. -->
+  <button class="flag-btn" id="flag-btn" type="button" aria-label="هل وجدتم مشكلة؟">
+        <span class="flag-btn-icon">
+          <span class="flag-btn-glyph" aria-hidden="true">
+            <svg class="flag-btn-glyph-pole" viewBox="0 0 0.794329 17.0005" preserveAspectRatio="none" fill="none">
+              <path
+                d="M0.397164 17C0.177722 17 0 16.8239 0 16.6065V0.393501C0 0.176082 0.177722 0 0.397164 0C0.616607 0 0.794329 0.176082 0.794329 0.393501V16.607C0.794329 16.8245 0.616607 17.0005 0.397164 17.0005V17Z"
+                fill="currentColor" />
+            </svg>
+            <svg class="flag-btn-glyph-banner" viewBox="0 0 12 9.31542" preserveAspectRatio="none" fill="none">
+              <path
+                d="M2.76227 9.31542C1.91972 9.31542 1.06958 9.15545 0.213483 8.71363C0.0823588 8.64599 0 8.51124 0 8.36469V0.950975C0 0.814619 0.0715221 0.687925 0.188558 0.615989C0.305594 0.54459 0.45189 0.537611 0.574886 0.598811C0.577053 0.599884 0.578679 0.600958 0.580846 0.602032C2.31309 1.49586 4.05563 1.046 5.90003 0.569821C7.80946 0.0770055 9.78336 -0.431915 11.7865 0.601495C11.9176 0.669136 12 0.803882 12 0.950438V8.36415C12 8.4946 11.9344 8.617 11.8255 8.69001C11.7166 8.76302 11.5774 8.77805 11.4555 8.72974C11.443 8.7249 11.4311 8.71954 11.4197 8.71363C9.68745 7.8198 7.94491 8.26967 6.10051 8.7453C5.00709 9.02714 3.89199 9.31489 2.76281 9.31489L2.76227 9.31542ZM0.793787 8.11935C2.45559 8.87307 4.13094 8.44038 5.90003 7.98407C7.62469 7.53903 9.40191 7.08057 11.2062 7.75806V1.19631C9.54441 0.442591 7.86906 0.875281 6.09997 1.33159C4.37531 1.77663 2.59755 2.23509 0.793787 1.5576V8.11935Z"
+                fill="currentColor" />
+            </svg>
+          </span>
+        </span>
+        <span class="flag-btn-label">هل وجدتم مشكلة؟</span>
+      </button>
+
+  <!-- SCREENS - רכיב 1 · ללמוד משהו חדש · שקופיות 3-16 · מסכים 0-11 (KICKOFF.md) -->
+
+  <!-- ══ S0 - deck slide 3 · HookClosing-02-TextCharacter: "הכירו את ירדן". Copy right, the VIDEO LEFT (Elad 23.11:
+       magnific_5jp3MVYKxe.mp4 -> assets/video/yarden-pads.mp4, 1280x720 5.2s with sound) at the deck's 568 width,
+       16:9 - never stretched. THE video control (Figma Video Controls 6640:37353): one 40px #303030 button at the
+       video's bottom-left, play <-> pause, restart at the end; a click on the video toggles too; the button pulses
+       until the first play (notes: "כפתור הפעלת הסרטון מהבהב"). The bubble rises when she SAYS the line (2.6s on the clip's audio, Elad 23.11);
+       המשך opens when the video ends (notes). ══ -->
+  <section class="screen mu-hook mu-s0" data-screen="0" id="s0">
+    <div class="mu-hook-copy">
+      <h1 class="mu-hook-title">تعرّفوا على ياسمين</h1>
+      <p><span class="tra-nl" data-t="0.1">تحبّ ياسمين قضاء الوقت مع صديقاتها وركوب لوح التزلّج.</span><br><span class="tra-nl" data-t="4.6">ها هي تستعدّ للخروج للقاء صديقاتها في حديقة <br>التزلّج البلدية.</span></p>
+      <p><span class="tra-nl" data-t="9.9">لكن... ماذا حدث؟ لماذا تبدو ياسمين منزعجة إلى هذه الدرجة؟</span></p>
+    </div>
+    <div class="mu-photo-box mu-s0-photo mu-vid-box">
+      <video class="mu-vid" id="s0-video" data-xapi-report="001" src="assets/video/yarden-pads.mp4?v=20261124d" poster="assets/img/yarden-pads-poster.jpg?v=20261124d" preload="auto" playsinline
+        aria-label="فيديو: فتاة تجلس على أرضية غرفتها وتحاول تثبيت واقي ركبة أسود على ساقها، ثمّ تنظر إلى الكاميرا." onclick="muVidToggle(0)" data-no-zoom></video>
+        <button type="button" class="mu-vc" id="s0-vc" aria-label="تشغيل الفيديو" onclick="muVidToggle(0)">
+          <svg class="vc-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+          <svg class="vc-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="2" fill="currentColor"/></svg>
+          <svg class="vc-ico-restart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 18.6a6.6 6.6 0 1 0-6.4-8.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M2.6 9.6h6.6L5.9 14z" fill="currentColor" stroke="none"/></svg>
+        </button>
+      <div class="speech-bubble mu-photo-bubble mu-vid-bubble" data-say-at="0.95" data-mouth="51,19" data-beak="30" data-tail-at="0.22">أوف! لماذا هذه الواقيات<br>غير مريحة إلى هذا الحدّ؟</div>
+    </div>
+    <button class="btn-continue" id="s0-continue" disabled onclick="advanceScreen()">متابعة</button>
+  </section>
+
+  <!-- Screen 1 (deck 4, the single-choice question) is generated by quiz-engine.js from questions.js -->
+
+  <!-- ══ S2 - deck slide 5 · Text Reading with Audio – With Image (Figma 720 UI-Templates 6737:29097 / 6737:29191 /
+       6743:29255 / 6743:29307, Elad 23.11): text column right (610, top 118, 24px), picture LEFT 488x488 r16, the
+       "האזנה" mode button top-right (116x38, top 56) - play / hover / "עצירה" (pause) / hover. The text appears as the
+       voice-over reads it (Elad 23.11, the 16.11 standing: .tra-nl data-t on the AUDIO clock, המשך grey until the narration ends, as the template
+       draws it; NO "הצגת הטקסט" button - Elad 23.11: never again, the template decides). Narration file: assets/audio/narration-s2.mp3. ══ -->
+  <section class="screen tra-screen" data-screen="2" id="s2">
+    <audio id="s2-narration" src="assets/audio/narration-s2.mp3?v=2026122001ar" preload="none"></audio>
+    <button type="button" class="tra-btn" id="s2-audio" data-gate="1" aria-label="الاستماع إلى النص" aria-pressed="false" onclick="muReadToggle(2)">
+      <span class="tra-label" data-play="استماع" data-pause="إيقاف">استماع</span>
+      <span class="tra-icon" aria-hidden="true">
+        <img class="tra-ico-bg" src="../unit-assets/img/audio/circle.svg" alt="">
+        <img class="tra-ico tra-ico-play" src="../unit-assets/img/audio/play.svg" alt="">
+        <img class="tra-ico tra-ico-play-h" src="../unit-assets/img/audio/play-hover.svg" alt="">
+        <img class="tra-ico tra-ico-bar1" src="../unit-assets/img/audio/pause-bar-1.svg" alt="">
+        <img class="tra-ico tra-ico-bar2" src="../unit-assets/img/audio/pause-bar-1.svg" alt="">
+        <img class="tra-ico tra-ico-pause-h" src="../unit-assets/img/audio/pause-hover.svg" alt="">
+      </span>
+    </button>
+    <div class="tra-text tra-narrated">
+      <p><span class="tra-nl" data-t="0.1">دعونا نعود إلى ياسمين.</span></p>
+      <p><span class="tra-nl" data-t="1.9">حدّدت أنّ واقيات الركبة يجب أن تكون <strong>قوية، مرنة</strong><br><strong>(إلاستيكية) وخفيفة.</strong></span><br><span class="tra-nl" data-t="7.9">من أجل اختيار الموادّ الملائمة لواقيات الركبة،<br>عليها إجراء سلسلة اختبارات على موادّ مختلفة وتحديد الموادّ التي<br>تستوفي خصائصها المتطلّبات.</span></p>
+      <p><span class="tra-nl" data-t="15.9">الخاصية التي يمكن قياسها والتعبير عنها كمّيًا (بالأرقام ووحدات<br>القياس)</span> <span class="tra-nl" data-t="23.8">تُسمّى <strong>خاصية هندسية.</strong></span></p>
+    </div>
+    <div class="tra-img"><img loading="lazy" src="assets/img/yarden-samples.jpg" alt="فتاة تجلس في حديقة التزلّج وتفحص عيّنات من موادّ مختلفة، منها الخشب، البلاستيك الشفّاف، مادة مركّبة وألواح أخرى، لاختيار المادة الملائمة لواقي الركبة." data-no-zoom></div>
+    <button class="btn-continue" id="s2-continue" onclick="advanceScreen()">متابعة</button>
+    <button class="btn-back" onclick="goTo(1)">رجوع</button>
+  </section>
+
+  <!-- Screen 3 (deck 6, the multi-select question) is generated by quiz-engine.js from questions.js -->
+
+  <!-- ══ S4 - deck slides 7-8 · ScratchCardsReveal (air-uses-01 S13, approved 03.11 + 10.11): three cards right ->
+       left חוזק / אלסטיות / צפיפות; air-uses-01 S13 exactly: the foil cover carries the card's picture (deck 7) on a disc; the back = deck 8 with the picture as its icon.
+       המשך after all three (notes silent - the template gate). ══ -->
+  <section class="screen mu-scratch-screen" data-screen="4" id="s4">
+    <h1 class="mu-sc-title"><span class="mu-sc-lead">لفحص قوة الموادّ، مرونتها وخفّتها، يجب على ياسمين إجراء 3 اختبارات.</span><br>اكشطوا البطاقات واقرؤوا عنها:</h1>
+    <div class="au-scratch-row mu-scratch-row">
+      <div class="au-scratch" data-index="0" data-cover="assets/img/scratch-strength.jpg" tabindex="0" role="button" aria-expanded="false" aria-label="اختبار القوة – اكشطوا للكشف">
+        <div class="au-scratch-body"><p><strong>اختبار القوة:</strong></p><p>نشدّ المادة بقوة<br>تزداد تدريجيًا ونفحص مقدار<br>استطالتها ومتى تنكسر.</p></div>
+        <canvas class="au-scratch-cover" aria-hidden="true"></canvas>
+        <span class="au-scratch-tag" aria-hidden="true">اكشطوا هنا</span>
+      </div>
+      <div class="au-scratch" data-index="1" data-cover="assets/img/scratch-elasticity.jpg" tabindex="0" role="button" aria-expanded="false" aria-label="اختبار المرونة – اكشطوا للكشف">
+        <div class="au-scratch-body"><p><strong>اختبار المرونة:</strong></p><p>نشدّ المادة <br>بواسطة أثقال،<br>ونقيس التغيّر في شكلها.</p></div>
+        <canvas class="au-scratch-cover" aria-hidden="true"></canvas>
+        <span class="au-scratch-tag" aria-hidden="true">اكشطوا هنا</span>
+      </div>
+      <div class="au-scratch" data-index="2" data-cover="assets/img/scratch-density.jpg" tabindex="0" role="button" aria-expanded="false" aria-label="اختبار الكثافة – اكشطوا للكشف">
+        <div class="au-scratch-body"><p><strong>اختبار الكثافة:</strong></p><p>نقيس الكتلة الموجودة<br>في كلّ سنتيمتر مكعّب<br>من المادة.</p>
+          <p class="mu-sc-eq"><span class="mu-eq" role="math" aria-label="الكثافة تساوي الكتلة مقسومة على الحجم">الكثافة<span class="mu-eq-op">=</span><span class="fraction fr-inline"><span class="frac-top">الكتلة</span><span class="frac-bottom">الحجم</span></span></span></p></div>
+        <canvas class="au-scratch-cover" aria-hidden="true"></canvas>
+        <span class="au-scratch-tag" aria-hidden="true">اكشطوا هنا</span>
+      </div>
+    </div>
+    <button class="btn-continue" id="s4-continue" disabled onclick="advanceScreen()">متابعة</button>
+    <button class="btn-back" onclick="goTo(3)">رجوع</button>
+  </section>
+
+  <!-- ══ S5 - deck slide 9 · TextWithCallout (media=image) = the tests hub: three photos right -> left (חוזק /
+       אלסטיות / צפיפות), each opens its PopupPage (screens 6-8 = deck 10-12). Any order; a visited test shows
+       the ✓ chip (notes: "מסומנות בסימן וי"); המשך after all three. One photo size for the row (the deck's
+       strength photo is a different shape - cover-cropped to the row). ══ -->
+  <section class="screen mu-hub" data-screen="5" id="s5">
+    <h1 class="mu-hub-title">انضمّوا إلى ياسمين لإجراء الاختبارات!</h1>
+    <p class="mu-hub-lead">اضغطوا على كلّ اختبار لمشاهدة نتائجه ومساعدة ياسمين على اختيار الموادّ الملائمة لواقيات الركبة:</p>
+    <div class="mu-tests">
+      <button type="button" class="mu-test" data-target="6" data-name="اختبار القوة" aria-label="اختبار القوة" onclick="muHubOpen(6)">
+        <span class="mu-test-imgbox"><img loading="lazy" class="mu-test-img" src="assets/img/test-strength.jpg?v=2026122001ar" alt="" data-no-zoom><span class="mu-test-done" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        <span class="mu-test-cap">اختبار القوة</span>
+      </button>
+      <button type="button" class="mu-test" data-target="7" data-name="اختبار المرونة" aria-label="اختبار المرونة" onclick="muHubOpen(7)">
+        <span class="mu-test-imgbox"><img loading="lazy" class="mu-test-img" src="assets/img/test-elasticity.jpg?v=2026122001ar" alt="" data-no-zoom><span class="mu-test-done" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        <span class="mu-test-cap">اختبار المرونة</span>
+      </button>
+      <button type="button" class="mu-test" data-target="8" data-name="اختبار الكثافة" aria-label="اختبار الكثافة" onclick="muHubOpen(8)">
+        <span class="mu-test-imgbox"><img loading="lazy" class="mu-test-img" src="assets/img/test-density.jpg?v=2026122001ar" alt="" data-no-zoom><span class="mu-test-done" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        <span class="mu-test-cap">اختبار الكثافة</span>
+      </button>
+    </div>
+    <button class="btn-continue" id="s5-continue" disabled onclick="goTo(9)">متابعة</button>
+    <button class="btn-back" onclick="goTo(4)">رجوع</button>
+  </section>
+
+  <!-- Screens 6-8 (deck 10-12, the hub's popups) are generated by quiz-engine.js from questions.js -->
+
+  <!-- ══ S9 - deck slide 13 · HookClosing-02-TextCharacter: copy right, photo LEFT (556x371) with the thought cloud
+       baked in -> Elad's VIDEO (23.11: magnific_8a3seBTIrU.mp4 -> assets/video/yarden-thinking.mp4, 1280x720 5.0s with sound,
+       556x313 = 16:9) with THE video control; her bubble rises when she starts speaking (0.6s on the audio), המשך when
+       the video ends (notes). The bubble is kept clear of the report flag. ══ -->
+  <section class="screen mu-hook mu-s9" data-screen="9" id="s9">
+    <div class="mu-hook-copy">
+      <p><span class="tra-nl" data-t="0.1">بعد الاختبارات التي أجرتها ياسمين، اختارت هاتين المادتين لصناعة واقيات<br>الركبة:</span><br><span class="tra-nl" data-t="5.3">المطّاط: المادة التي أظهرت مرونة عالية.</span><br><span class="tra-nl" data-t="8.4">والبولي إيثيلين الصلب (HDPE): المادة الأقوى والثانية من حيث الخفّة.</span></p>
+      <p><span class="tra-nl" data-t="15.1">لكن... لماذا تبدو حائرة قليلًا؟</span><br><span class="tra-nl" data-t="18.3"><strong>اضغطوا على الصورة للاستماع إلى ما تفكّر فيه.</strong></span></p>
+    </div>
+    <div class="mu-photo-box mu-s9-photo mu-vid-box">
+      <video class="mu-vid" id="s9-video" data-xapi-report="005" data-src="assets/video/yarden-thinking.mp4?v=20261124d" poster="assets/img/yarden-thinking-poster.jpg?v=20261124d" preload="auto" playsinline
+        aria-label="فيديو: فتاة تجلس في حديقة التزلّج وتحمل لوحًا بلاستيكيًا، وتفكّر في واقي ركبة. تبدو حائرة، ثمّ تنظر إلى الكاميرا وتسأل." onclick="muVidToggle(9)" data-no-zoom></video>
+      <button type="button" class="mu-vc" id="s9-vc" aria-label="تشغيل الفيديو" onclick="muVidToggle(9)">
+          <svg class="vc-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+          <svg class="vc-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="2" fill="currentColor"/></svg>
+          <svg class="vc-ico-restart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 18.6a6.6 6.6 0 1 0-6.4-8.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M2.6 9.6h6.6L5.9 14z" fill="currentColor" stroke="none"/></svg>
+        </button>
+      <div class="speech-bubble mu-photo-bubble mu-vid-bubble" data-say-at="0.5" data-mouth="45,37" data-beak="24" data-tail-at="0.7">كيف يمكن لهذا البلاستيك<br>الصلب أن يأخذ شكلًا<br>منحنيًا لحماية الركبة جيّدًا؟</div>
+    </div>
+    <button class="btn-continue" id="s9-continue" disabled onclick="advanceScreen()">متابعة</button>
+    <button class="btn-back" onclick="goTo(5)">رجوع</button>
+  </section>
+
+  <!-- ══ S10 - deck slides 14-15 · FlipCard-Image + Flowchart = template-library FlipCards (Elad 22.11.26) as is:
+       picture fronts right -> left זיקוק / היתוך / יציקה / עיבוד שבבי (deck srcRect crops), backs = deck 15, the
+       deck's blue chevrons between the cards and its bold label under each. Two-way, המשך after all four. ══ -->
+  <section class="screen mc-flip mu-flip" data-screen="10" id="s10">
+    <h1 class="mc-flip-title">عمليات معالجة الموادّ:</h1>
+    <p class="mc-flip-lead">لتغيير شكل بعض الموادّ، يمكن <strong>معالجتها</strong>، أي إجراء <strong>عملية</strong> معيّنة عليها<br>لملاءمتها للمنتج الذي نريد تصنيعه.</p>
+    <p class="mc-flip-lead mu-flip-ask"><strong>اضغطوا للقراءة عن 4 عمليات لمعالجة البلاستيك من أجل واقيات الركبة:</strong></p>
+    <div class="mc-cards mu-flow-cards" role="group" aria-label="عمليات المعالجة: اضغطوا لقلب البطاقات">
+      <div class="mu-flow-item">
+        <button class="frc-card mc-frc" data-index="0" type="button" aria-expanded="false" aria-label="التقطير: اضغطوا لقلب البطاقة" onclick="mcFlip(this)">
+          <span class="frc-card-inner">
+            <span class="frc-card-front mc-frc-photo"><img loading="lazy" src="assets/img/process-refining.jpg" alt="مصفاة نفط وقت الغروب" data-no-zoom></span>
+            <span class="frc-card-back" aria-hidden="true"><span class="frc-card-back-content">يمرّ النفط الخام بعمليات<br>تقطير تتيح فصل<br>الموادّ الخام التي يُصنع<br>منها البلاستيك<br>لاحقًا.</span></span>
+          </span>
+        </button>
+        <span class="mu-flow-label">التقطير</span>
+      </div>
+      <span class="mu-flow-chev" aria-hidden="true"><svg viewBox="0 0 22 40"><path d="M20 2 3 20l17 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="mu-flow-item">
+        <button class="frc-card mc-frc" data-index="1" type="button" aria-expanded="false" aria-label="الصهر: اضغطوا لقلب البطاقة" onclick="mcFlip(this)">
+          <span class="frc-card-inner">
+            <span class="frc-card-front mc-frc-photo"><img loading="lazy" src="assets/img/process-melting.jpg" alt="آلة يتدفّق فيها بلاستيك منصهر برتقالي اللون" data-no-zoom></span>
+            <span class="frc-card-back" aria-hidden="true"><span class="frc-card-back-content">يُصهر البلاستيك <br>بالتسخين كي<br>يمكن تشكيله<br>بالشكل المطلوب.</span></span>
+          </span>
+        </button>
+        <span class="mu-flow-label">الصهر</span>
+      </div>
+      <span class="mu-flow-chev" aria-hidden="true"><svg viewBox="0 0 22 40"><path d="M20 2 3 20l17 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="mu-flow-item">
+        <button class="frc-card mc-frc" data-index="2" type="button" aria-expanded="false" aria-label="الصبّ: اضغطوا لقلب البطاقة" onclick="mcFlip(this)">
+          <span class="frc-card-inner">
+            <span class="frc-card-front mc-frc-photo"><img loading="lazy" src="assets/img/process-casting.jpg" alt="أقراص بلاستيكية ملوّنة على خطّ إنتاج" data-no-zoom></span>
+            <span class="frc-card-back" aria-hidden="true"><span class="frc-card-back-content">يُصبّ البلاستيك المنصهر<br>في قالب،<br>ثمّ يُترك ليبرد<br>ويتصلّب.</span></span>
+          </span>
+        </button>
+        <span class="mu-flow-label">الصبّ</span>
+      </div>
+      <span class="mu-flow-chev" aria-hidden="true"><svg viewBox="0 0 22 40"><path d="M20 2 3 20l17 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="mu-flow-item">
+        <button class="frc-card mc-frc" data-index="3" type="button" aria-expanded="false" aria-label="التشغيل بنزع الرقائق: اضغطوا لقلب البطاقة" onclick="mcFlip(this)">
+          <span class="frc-card-inner">
+            <span class="frc-card-front mc-frc-photo"><img loading="lazy" src="assets/img/process-machining.jpg" alt="طابعة ثلاثية الأبعاد تطبع مزهرية زرقاء" data-no-zoom></span>
+            <span class="frc-card-back" aria-hidden="true"><span class="frc-card-back-content">تُنقل كتلة البلاستيك المصبوبة<br>إلى مخرطة تُزال فيها<br>طبقات من المادة،<br>حتى الحصول على الشكل<br>المطلوب لواقي الركبة.</span></span>
+          </span>
+        </button>
+        <span class="mu-flow-label">التشغيل بنزع الرقائق</span>
+      </div>
+    </div>
+    <button class="btn-continue" id="s10-continue" disabled onclick="advanceScreen()">متابعة</button>
+    <button class="btn-back" onclick="goTo(9)">رجوع</button>
+  </section>
+
+  <!-- ══ S11 - deck slide 16 · HookClosing-02-TextCharacter: "כל הכבוד!" - the photo centred (686x457), the three
+       boxes over it float up one by one ("בועיות הטקסט עולות בהנפשה של קסם, כמו בועות"). Last screen of comp 01. ══ -->
+  <section class="screen mu-done" data-screen="11" id="s11">
+    <h1 class="mu-done-title">أحسنتم!</h1>
+    <p class="mu-done-lead"><strong>ساعدتم ياسمين على صنع واقيات ركبة مبتكرة: قوية ومرنة وخفيفة، تمامًا كما أرادت!</strong></p>
+    <div class="mu-photo-box mu-s11-photo">
+      <img loading="lazy" class="mu-photo" src="assets/img/yarden-pads-done.jpg" alt="فتاة مبتسمة في حديقة التزلّج، تحمل واقيات ركبة جديدة وترتديها" data-no-zoom>
+      <div class="mu-box mu-rise" style="left:41.5%;top:9.2%"><strong>حماية قوية!</strong><br>ألواح صلبة<br>من البولي إيثيلين</div>
+      <div class="mu-box mu-rise" style="left:68.8%;top:34.6%"><strong>مرونة في الحركة!</strong><br>وصلات مطّاطية مرنة</div>
+      <div class="mu-box mu-rise" style="left:63.0%;top:74.8%"><strong>خفيفة ومريحة!</strong><br>مصنوعة من موادّ<br>خفيفة ومتينة</div>
+    </div>
+    <button class="btn-continue" onclick="advanceScreen()">متابعة</button>
+    <button class="btn-back" onclick="goTo(10)">رجوع</button>
+  </section>
+
+  <!-- Quiz hint overlay - shared, outside all .screen divs -->
+  <div id="quiz-hint-overlay" class="hidden m-popup" role="dialog" aria-modal="true" aria-label="تلميح">
+    <div class="hint-popup">
+      <!-- 07.09: the bulb the hint card was missing. Plain-bulb variant
+           (viewBox 0 0 20.997 27.9988), the one the approved build uses in
+           the card title - deliberately NOT the button's rayed bulb. The
+           text lives in its own span so quizOpenHint() can rewrite it
+           without deleting the icon. -->
+      <h3 class="hint-title"><svg class="hint-title-icon" viewBox="0 0 40 35" fill="none" aria-hidden="true"><path d="M27.3745 4.25047C25.1822 2.12063 22.3177 1.05696 19.3069 1.25356C13.97 1.6014 9.65119 6.02493 9.25901 11.5398C9.01056 15.0358 10.3137 18.3755 12.8373 20.6995C14.2014 21.9572 14.9857 23.7921 14.9857 25.733H17.2754H22.7293H25.019C25.019 23.8224 25.8351 21.9547 27.26 20.6087C29.4937 18.5016 30.7726 15.4996 30.7726 12.3741C30.7726 9.24868 29.5327 6.34503 27.3721 4.24543L27.3745 4.25047ZM20.0012 8.53033C17.955 8.53033 16.2865 10.2544 16.2865 12.3767C16.2865 13.0295 15.7725 13.5613 15.1416 13.5613C14.5107 13.5613 13.9968 13.0295 13.9968 12.3767C13.9968 8.94874 16.6908 6.16104 20.0012 6.16104C20.6369 6.16104 21.1509 6.69287 21.1509 7.34569C21.1509 7.9985 20.6369 8.53033 20.0012 8.53033Z" fill="white"/><path d="M14.9829 30.1913C14.9829 31.2751 15.3824 32.2934 16.1205 33.0622L16.1448 33.0874C16.8902 33.8612 17.884 34.2896 18.9412 34.2896H21.0604C22.12 34.2896 23.1163 33.8637 23.8641 33.0848C24.6094 32.3136 25.0211 31.2852 25.0211 30.1963V27.6758H14.9829V30.1913ZM17.2726 30.0451H22.7265V30.1963C22.7265 30.6525 22.556 31.0886 22.2418 31.4137C21.93 31.7313 21.5013 31.9204 21.0604 31.9204H18.9412C18.5052 31.9204 18.0911 31.7439 17.7793 31.4314L17.7622 31.4112C17.4504 31.0936 17.2726 30.65 17.2726 30.1938V30.0476V30.0451Z" fill="white"/><path d="M38.8568 11.1914H34.7816C34.1482 11.1914 33.6367 11.7232 33.6367 12.3761C33.6367 13.0289 34.1507 13.5607 34.7816 13.5607H38.8568C39.4901 13.5607 40.0016 13.0289 40.0016 12.3761C40.0016 11.7232 39.4877 11.1914 38.8568 11.1914Z" fill="white"/><path d="M6.36734 12.3761C6.36734 11.7207 5.85338 11.1914 5.22249 11.1914H1.14486C0.511531 11.1914 0 11.7232 0 12.3761C0 13.0289 0.513967 13.5607 1.14486 13.5607H5.22005C5.85338 13.5607 6.36491 13.0289 6.36491 12.3761H6.36734Z" fill="white"/><path d="M32.1095 4.79094C32.3361 4.79094 32.565 4.72036 32.7648 4.57669L36.1043 2.15699C36.6232 1.78143 36.7474 1.04291 36.3845 0.506038C36.0215 -0.0308348 35.3078 -0.161902 34.789 0.216177L31.4494 2.63589C30.9306 3.01145 30.8063 3.74996 31.1693 4.28683C31.3909 4.61702 31.7466 4.79346 32.1095 4.79346V4.79094Z" fill="white"/><path d="M7.23672 20.1824L3.89716 22.6021C3.37832 22.9777 3.25409 23.7162 3.61703 24.2531C3.8387 24.5833 4.19433 24.7597 4.55727 24.7597C4.78381 24.7597 5.01278 24.6891 5.21252 24.5454L8.55209 22.1257C9.07093 21.7502 9.19516 21.0117 8.83221 20.4748C8.46927 19.9379 7.75556 19.8068 7.23672 20.1849V20.1824Z" fill="white"/><path d="M36.1042 22.5989L32.7646 20.1792C32.2457 19.8037 31.532 19.9347 31.1691 20.4691C30.8062 21.006 30.9328 21.7445 31.4492 22.12L34.7888 24.5397C34.9885 24.6859 35.2175 24.754 35.444 24.754C35.8045 24.754 36.1602 24.5776 36.3843 24.2474C36.7472 23.7105 36.6206 22.972 36.1042 22.5964V22.5989Z" fill="white"/><path d="M8.5524 2.63409L5.21283 0.214385C4.69399 -0.161174 3.98028 -0.0301066 3.61734 0.504246C3.2544 1.04112 3.38106 1.77963 3.89746 2.15519L7.23703 4.5749C7.43677 4.72109 7.66574 4.78915 7.89228 4.78915C8.25279 4.78915 8.60842 4.61271 8.83252 4.28252C9.19546 3.74565 9.0688 3.00713 8.5524 2.63157V2.63409Z" fill="white"/></svg><span class="hint-title-text"></span></h3>
+      <p class="hint-body"></p>
+      <button class="hint-close-btn" data-label="العودة إلى السؤال" onclick="quizCloseHint()">العودة إلى السؤال</button>
+    </div>
+  </div>
+
+  <!-- Problem-report modal (approved-units pattern; posts to the shared Google Form) -->
+  <div id="report-modal" class="report-modal-overlay m-popup" hidden role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="report-modal-box">
+      <button class="report-close-btn" onclick="tryCloseReportModal()" aria-label="إغلاق">&#10005;</button>
+      <h2 class="report-modal-title" id="report-modal-title">التبليغ عن مشكلة</h2>
+      <p class="report-modal-body">هل هناك شيء غير واضح أو لا يعمل كما يجب؟ أخبرونا بما حدث لنتمكن من معالجة المشكلة.</p>
+      <div class="report-field">
+        <label class="report-label" for="report-type">ما نوع المشكلة؟ <span class="required-star">*</span></label>
+        <select class="report-select" id="report-type">
+          <option value="" disabled selected>اختاروا نوع المشكلة</option>
+          <option value="technical">خلل تقني أو شيء لا يعمل</option>
+          <option value="unclear">شيء غير واضح لي</option>
+          <option value="other">آخر</option>
+        </select>
+      </div>
+      <div class="report-field">
+        <label class="report-label" for="report-text">ماذا حدث؟ <span class="required-star">*</span></label>
+        <textarea class="report-textarea" id="report-text" maxlength="250" rows="4" placeholder="صفوا المشكلة..."></textarea>
+        <span class="report-char-count" id="report-char-count">0 / 250</span>
+      </div>
+      <p class="report-error" id="report-error" hidden>يرجى اختيار نوع المشكلة ووصف ما حدث.</p>
+      <div class="report-actions">
+        <button class="report-submit-btn" onclick="submitReport()">إرسال</button>
+        <button class="report-cancel-btn" onclick="tryCloseReportModal()">إلغاء</button>
+      </div>
+      <div class="report-thanks" id="report-thanks" hidden>
+        <p>شكرًا! تم إرسال التبليغ. نعالج المشكلة في أقرب وقت.</p>
+        <button class="report-submit-btn" onclick="forceCloseReportModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+  <div id="report-confirm-modal" class="report-modal-overlay m-popup" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="report-modal-box report-confirm-box">
+      <h2 class="report-modal-title" id="confirm-modal-title">هل أنتم متأكدون؟</h2>
+      <p class="report-modal-body">إذا ضغطتم على «إغلاق النافذة» فلن يتم إرسال التبليغ.</p>
+      <div class="report-actions">
+        <button class="report-cancel-btn" onclick="forceCloseReportModal()">إغلاق النافذة</button>
+        <button class="report-submit-btn" onclick="backToReportForm()">أريد التبليغ</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+  
+  <script src="../unit-js/10-identity.js?v=2026122001ar"></script>
+  <script src="../unit-js/20-xapi.js?v=2026122001ar"></script>
+  <script src="../unit-js/40-resume.js?v=2026122001ar"></script>
+  <script src="../unit-js/50-loader.js?v=2026122001ar"></script>
+  <script src="script.js?v=2026122001ar"></script>
+  <script src="../unit-js/motion.js?v=2026122001ar"></script>
+  <script src="../unit-js/quiz-engine.js?v=2026122001ar"></script>
+  <script src="../unit-js/questions.js?v=2026122001ar"></script>
+  <script src="../unit-js/unit.js?v=2026122001ar"></script>
+  <script src="../unit-js/report-modal.js?v=2026122001ar"></script>
+  <script src="../unit-js/engine.js?v=2026122001ar"></script>
+  <script src="../unit-js/70-platform.js?v=2026122001ar"></script>
+  <script src="../unit-js/90-boot.js?v=2026122001ar"></script>
+</body>
+</html>

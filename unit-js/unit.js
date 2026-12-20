@@ -1,6 +1,6 @@
 'use strict';
 /* ═══════════════════════════════════════════════════════════════════
-   methodica-science-materials-uses-01 - unit behaviour (יעד 15: שיקולים בבחירת חומר - SCIENCE).
+   methodica-ar-science-materials-uses-01 - unit behaviour (יעד 15: שיקולים בבחירת חומר - SCIENCE).
    Kickoff 23.11.26. Shared layer = materials-climate-01 (the newest QA'd science unit: engine.js,
    quiz-engine.js with the 10.11 engine fixes, styles.css minus its screen-scoped rules). Standing
    pieces that unit still lacked are taken from their sources of truth:
@@ -364,7 +364,7 @@ function muReadEnsure(n) {
   if (!MU_NARR[n] || document.getElementById(`s${n}-audio`)) return;
   const sec = document.querySelector(`[data-screen="${n}"]`);
   if (!sec) return;
-  sec.insertAdjacentHTML('afterbegin', `<audio id="s${n}-narration" src="assets/audio/${MU_NARR[n]}?v=2026121503ar" preload="${n === (window.PART_CONFIG || {}).start ? 'auto' : 'none'}"></audio>`);
+  sec.insertAdjacentHTML('afterbegin', `<audio id="s${n}-narration" src="assets/audio/${MU_NARR[n]}?v=2026122001ar" preload="${n === (window.PART_CONFIG || {}).start ? 'auto' : 'none'}"></audio>`);
   const btn = `<button type="button" class="tra-btn" id="s${n}-audio" aria-label="الاستماع إلى النص" aria-pressed="false" onclick="muReadToggle(${n})">` +
     `<span class="tra-label" data-play="استماع" data-pause="إيقاف">استماع</span>${MU_READ_ICON}</button>`;
   const title = sec.querySelector('.mu-pop-title');

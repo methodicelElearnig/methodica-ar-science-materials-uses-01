@@ -1,4 +1,4 @@
-# `_test/` — regression oracle (methodica-science-materials-uses-01)
+# `_test/` — regression oracle (methodica-ar-science-materials-uses-01)
 
 **Not deployed.** The package allowlist leaves the whole folder out, including the stub library
 (`xapi-720-l.js` shares its basename with the CDN library by design: the loader's gate reads the name).
@@ -12,7 +12,8 @@
 | `css-snapshot.js` | A tool: computed style of every element in every state, in Chrome, for a before / after diff (drives the embedded questions too). |
 | `harness.js` | Shared jsdom boot through the REAL loader (temp-volume-01's; + a no-op canvas for the s4 scratch cards). |
 | `drive.js` | The scripted learner (page handlers only: videos end, scratch, hub, flip cards, embedded questions, the lines, the s20 box). |
-| `kata-patterns.json` | Kata's `correctXapiResponsesPattern` for the 24 questions (retrieved 2026-11-29, drafts). Refresh after a metadata re-send (`retrieve-metadata.ps1 -KeepRaw`). |
+| `kata-patterns.json` | The Arabic `correctXapiResponsesPattern` of the 24 questions, built 20.12.2026 by Kata's rule (`docs-and-tools/patterns-by-rule.py`; the rule rebuilt the Hebrew Kata 24/24). After the Kata send: refresh from Kata (`retrieve-metadata.ps1 -UnitKey methodica-science-materials-uses-01 -KeepRaw`). |
+| `verify-arabic.js` | The twin: no Hebrew outside comments in shipped code, `\u` escapes only where they never render, `lang="ar"`, the Arabic ids / keys / metadata, the Arabic media are not the Hebrew bytes, and every booted page (all screens, attributes) free of Hebrew. |
 | `xapi-720-l.js`, `xapi-720-k.js` | Local stand-ins for the CDN library (sessionStorage). Browser: `?xapiLib=../_test/xapi-720-l.js` on localhost. |
 
 ## Running
@@ -38,6 +39,10 @@ node _test/verify-report.js
 
 ```powershell
 node _test/mutations.js
+```
+
+```powershell
+node _test/verify-arabic.js
 ```
 
 A `TypeError ... activeElement` printed after a suite finishes is jsdom calling motion.js's observer on a

@@ -1,4 +1,4 @@
-/* ═══════════════════ write-guard + leave save — methodica-science-materials-uses-01 ═══════════════════
+/* ═══════════════════ write-guard + leave save — methodica-ar-science-materials-uses-01 ═══════════════════
    NOT DEPLOYED. Dev tooling only.
 
    No write before the restore, and the leave save through xapi-720-l.js
@@ -172,6 +172,11 @@ const screenOf = d => (d && d.payload ? d.payload.currentScreen : null);
        pre.length === 2 && pre[0].includes('href="' + CDN + 'xapiwrapper.min.js"') && pre[1].includes('href="' + CDN + 'xapi-720-' + letter + '.js"') &&
        !pre.some(p => /crossorigin|\.js\?/.test(p)), pre.join(' '));
     ok(c, 'o: preconnect to Kata', /<link rel="preconnect" href="https:\/\/kata\.cet\.ac\.il">/.test(html));
+    /* guide §9, central-tendency-01 14.12.26: the metadata file is fetched by script (XAPI_METADATA_FILE), so its address
+       carries the pages' ?v= too - a fixed address served a stale CloudFront copy for hours after a metadata re-upload */
+    const pv = (html.match(/script\.js\?v=([0-9a-z]+)/) || [])[1];
+    const mf = (fs.readFileSync(path.join(H.BASE, H.PART_DIR(c), 'script.js'), 'utf8').match(/XAPI_METADATA_FILE = '([^']+)'/) || [])[1] || '';
+    ok(c, 'q: XAPI_METADATA_FILE carries the page ?v=', !!pv && mf === '../metadata/' + H.PART_DIR(c) + '.json?v=' + pv, mf + ' vs v=' + pv);
     const m0 = html.search(new RegExp('<section class="screen[^"]*" data-screen="' + H.RANGE[c][0] + '"'));
     const nxt = m0 < 0 ? -1 : html.slice(m0 + 10).search(/<section\b/);
     const end0 = m0 < 0 ? -1 : (nxt < 0 ? html.length : m0 + 10 + nxt);

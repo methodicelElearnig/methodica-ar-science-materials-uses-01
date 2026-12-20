@@ -227,17 +227,16 @@
         .forEach(function (k) { sessionStorage.removeItem(k); });
       sessionStorage.removeItem(LOG_KEY);
       sessionStorage.removeItem(FAIL_KEY);
-      sessionStorage.removeItem('lomda_nav_edges::methodica-science-character-materials-02');
+      sessionStorage.removeItem('lomda_nav_edges::methodica-ar-science-materials-uses-01');
     } catch (e) {}
     /* v4: הדמות ותוצאות המועד עברו למסמך ה-state, ו-localStorage הוא קאש
        בלבד. מנקים גם אותו — אחרת __reset() משאיר את הדמות ואת שערי המועד
        מהריצה הקודמת בחיים בחלון שלפני קריאת המסמך, וזה בדיוק סוג המצב
        שהעוזר הזה קיים כדי לחסל. אותו ניקוי כמו ב-initResumeResetHatch. */
     try {
-      localStorage.removeItem('methodica_science_character_materials_02_selectedCharacter');
+      localStorage.removeItem('methodica_ar_science_materials_uses_01_selectedCharacter');
       /* The same seven as RESULT_KEYS in unit-js/40-resume.js (asserted by verify-report.js). */
-      ['liquiduses01_c01_result', 'liquiduses01_c02_result', 'liquiduses01_c03_result', 'liquiduses01_c04_result',
-       'liquiduses01_c05_result', 'liquiduses01_c06_result']
+      [1, 2, 3, 4, 5, 6, 7].map(function (n) { return 'methodica_ar_science_materials_uses_01_c0' + n + '_result'; })
         .forEach(function (k) { localStorage.removeItem(k); });
     } catch (e) {}
     return 'cleared';

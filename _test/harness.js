@@ -1,4 +1,4 @@
-/* ═══════════════════ shared jsdom harness for methodica-science-materials-uses-01 ═══════════════════
+/* ═══════════════════ shared jsdom harness for methodica-ar-science-materials-uses-01 ═══════════════════
    NOT DEPLOYED. Dev tooling only. Used by every suite in this folder that boots a page.
    Copied from methodica-science-temp-volume-01/_test/harness.js (2026-11-29; itself character-materials-02's,
    from methodica-science-liquid-uses-01 / methodica-math-percent-07): only the unit and the ranges change.
@@ -22,7 +22,7 @@ const { JSDOM } = jsdom;
 
 /* argv[2] belongs to the suites (a component filter), so the root is this folder's parent, always */
 const BASE = path.join(__dirname, '..');
-const UNIT = 'methodica-science-materials-uses-01';
+const UNIT = 'methodica-ar-science-materials-uses-01';
 const COMPONENTS = ['01', '02', '03', '04', '05', '06', '07'];
 const PART_DIR = c => UNIT + '-' + c;
 const RANGE = { '01': [0, 11], '02': [12, 13], '03': [14, 17], '04': [18, 20], '05': [21, 22], '06': [23, 25], '07': [26, 28] };

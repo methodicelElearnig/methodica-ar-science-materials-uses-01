@@ -5,7 +5,7 @@
 
 .DESCRIPTION
     (Copied 2026-11-26 to methodica-science-temp-volume-01 from methodica-science-character-materials-02,
-    and 2026-11-29 to methodica-science-materials-uses-01 from temp-volume-01, unchanged; what ships is
+    and 2026-11-29 to methodica-ar-science-materials-uses-01 from temp-volume-01, unchanged; what ships is
     package-allowlist.ps1.)
 
     Copies exactly the files package-allowlist.ps1 accepts into a dated folder under

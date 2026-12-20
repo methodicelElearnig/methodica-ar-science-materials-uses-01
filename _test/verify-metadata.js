@@ -1,4 +1,4 @@
-/* ═══════════════════ verify-metadata - methodica-science-materials-uses-01 ═══════════════════
+/* ═══════════════════ verify-metadata - methodica-ar-science-materials-uses-01 ═══════════════════
    NOT DEPLOYED. The catalogue contract and the code's map onto it, per component (each page booted
    through harness.js so QUESTIONS and the script.js maps are the real ones):
      - ids: metadata id = XAPI_ID_PREFIX + slug + '/', learningUnitId = XAPI_UNIT_ID = the unit file's
