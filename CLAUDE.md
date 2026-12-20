@@ -32,6 +32,9 @@ Same code, behaviour, screens (0-28) and seven components as Hebrew; every text 
   (MOE adds them after approval). The unit's `ar` title is a separate title-only PATCH (full `{he, ar}` object), on Vadim's word.
   Read Kata with `retrieve-metadata.ps1 -UnitKey methodica-science-materials-uses-01 -OutDir <scratch>`. Key: read
   `2026/Tools/full-kata-link/kata-api-key.txt` into `$env:KATA_API_KEY`; never copy it here.
+  Sector trap (20.12): this sender never writes the unit, but the Hebrew repo's sender does, with `targetSectors` from its
+  `_unit.json` (no Arab sectors). Once MOE adds the Arab sectors, a Hebrew re-send would probably remove them: before any
+  Hebrew send, sync its `_unit.json` from Kata and check the `-DryRun` body (Hebrew CLAUDE.md, PR #19; guide, docs PR #46).
 - **Metadata:** Kata is the source of truth once sent; sync Kata → repo, never the other way, and every Kata write / CDN upload
   only on Vadim's word. Patterns: `python -I docs-and-tools/patterns-by-rule.py check|write`.
 - **Cache-busting:** one `?v=` (now `2026122001ar`) on every code reference in all seven pages AND on `XAPI_METADATA_FILE`
