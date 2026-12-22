@@ -42,6 +42,9 @@ Same code, behaviour, screens (0-28) and seven components as Hebrew; every text 
   first deployment gets a new file name.
 - **Porting a later Hebrew change:** `git -C <he repo> format-patch -1 <sha> --stdout -- . ':!metadata'` →
   `git apply -C1 --reject`, rejected hunks by hand keeping the Arabic text and the `methodica-ar-` names, bump `?v=`.
+- **Live: package `../../deployments/2026-12-22`** (PR #4, MOE Monday 22.12): lathe picture on the 01-005 card, "ليسا" in 06, and an
+  item that is its component's whole promised set (02, 06, 07) reports the component's result, level with Hebrew PR #20. One Kata
+  item PATCH (01-005 `informationToBot`), CDN = package 90/90, live rounds 21/21. Components stay draft.
 - Line endings LF (`.gitattributes`). `index_dev.html` and `translations/` stay in the repo, outside the package allowlist.
 - Push with gh account `methodicel`; PRs target `main`.
 
