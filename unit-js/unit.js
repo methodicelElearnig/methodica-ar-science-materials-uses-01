@@ -364,7 +364,7 @@ function muReadEnsure(n) {
   if (!MU_NARR[n] || document.getElementById(`s${n}-audio`)) return;
   const sec = document.querySelector(`[data-screen="${n}"]`);
   if (!sec) return;
-  sec.insertAdjacentHTML('afterbegin', `<audio id="s${n}-narration" src="assets/audio/${MU_NARR[n]}?v=2026122001ar" preload="${n === (window.PART_CONFIG || {}).start ? 'auto' : 'none'}"></audio>`);
+  sec.insertAdjacentHTML('afterbegin', `<audio id="s${n}-narration" src="assets/audio/${MU_NARR[n]}?v=2026122201ar" preload="${n === (window.PART_CONFIG || {}).start ? 'auto' : 'none'}"></audio>`);
   const btn = `<button type="button" class="tra-btn" id="s${n}-audio" aria-label="الاستماع إلى النص" aria-pressed="false" onclick="muReadToggle(${n})">` +
     `<span class="tra-label" data-play="استماع" data-pause="إيقاف">استماع</span>${MU_READ_ICON}</button>`;
   const title = sec.querySelector('.mu-pop-title');
