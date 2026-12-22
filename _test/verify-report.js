@@ -139,6 +139,10 @@ async function passLine(c, rightSets) {
   R.eq(tag, 'the page line = the promise', pass ? pass.need : Math.ceil(share * sets.length), need);
   R.eq(tag, 'component completed once', done.length, 1);
   R.eq(tag, 'success at ' + rightSets + ' right (need ' + need + ')', done[0] && done[0].result.success, rightSets >= need);
+  /* the item: 02 / 06 / 07 = the whole promised set, so its result is the component's (MOE 22.12.26);
+     05 has no promise: success only when both its questions are right */
+  const item = p.loadStmts().filter(s => s.verb === 'completed' && itemOf(objId(s)) === '001').map(s => [s.result.success, s.result.score && s.result.score.scaled]);
+  R.eq(tag, 'the item result', item, [[rightSets >= (c === '05' ? 2 : 3), rightSets / (c === '05' ? 2 : 4)]]);
   R.eq(tag, 'no console error', p.errors, []);
   p.close();
 }

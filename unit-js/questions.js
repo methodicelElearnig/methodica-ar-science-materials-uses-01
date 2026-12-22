@@ -192,7 +192,7 @@ const QUESTIONS = [
       <p><span class="tra-nl" data-t="0.1">لاختيار مادة تلائم متطلّبات واقيات الركبة <strong>القوية،</strong></span> <span class="tra-nl" data-t="4.1">أجرت ياسمين اختبار قوة لثلاثة أنواع من البلاستيك:</span><br><span class="tra-nl" data-t="7.6">بولي إيثيلين صلب (HDPE) وبولي بروبيلين (PP) وبولي كربونات (PC).</span><br><span class="tra-nl" data-t="15.0">شدّت كلّ مادة بقوة تزداد تدريجيًا وفحصت نسبة استطالتها المئوية حتى تنكسر.</span></p>
       <p class="mu-ask"><strong><span class="tra-nl" data-t="21.3">النتائج معروضة في الرسم البياني.</span><br><span class="tra-nl" data-t="23.3">اختاروا من الرسم البياني العمود الذي يمثّل المادة الأقوى:</span></strong></p>
       <div class="mu-chart-box">${MU_BAR}</div>`,
-    content: MU_POPUP_PHOTO('test-strength.jpg?v=2026122201ar', 'فتاة في مختبر تشدّ عيّنة بلاستيك في جهاز اختبار الشدّ. تظهر على اللوح خلفها عبارة: اختبار شدّ البلاستيك.'),
+    content: MU_POPUP_PHOTO('test-strength.jpg?v=2026122202ar', 'فتاة في مختبر تشدّ عيّنة بلاستيك في جهاز اختبار الشدّ. تظهر على اللوح خلفها عبارة: اختبار شدّ البلاستيك.'),
     options: [],
     correct: 'hdpe',
     maxAttempts: 1,
@@ -214,7 +214,7 @@ const QUESTIONS = [
       <p><span class="tra-nl" data-t="0.1">لاختيار مادة تلائم متطلبات واقيات الركبة <strong>المرنة،</strong></span> <span class="tra-nl" data-t="4.2">أجرت ياسمين اختبار مرونة لثلاث موادّ: قماش مرن، سيليكون ومطّاط.</span><br><span class="tra-nl" data-t="10.8">علّقت على الموادّ أثقالًا ذات كتل تزداد تدريجيًا، وقاست مقدار استطالة كلّ مادة بالملليمترات.</span></p>
       <p class="mu-ask"><strong><span class="tra-nl" data-t="17.8">اختاروا من الرسم البياني الخطّ الذي يمثل المادة الأكثر مرونةً:</span></strong></p>
       <div class="mu-chart-box">${MU_LINE}</div>`,
-    content: MU_POPUP_PHOTO('test-elasticity.jpg?v=2026122201ar', 'فتاة في مختبر تعلّق أثقالًا على ثلاثة أشرطة تحمل الأسماء: مطّاط، سيليكون، قماش مرن.'),
+    content: MU_POPUP_PHOTO('test-elasticity.jpg?v=2026122202ar', 'فتاة في مختبر تعلّق أثقالًا على ثلاثة أشرطة تحمل الأسماء: مطّاط، سيليكون، قماش مرن.'),
     options: [],
     correct: 'rubber',
     maxAttempts: 1,
@@ -237,7 +237,7 @@ const QUESTIONS = [
       <p class="mu-eq-row"><span class="tra-nl" data-t="24.3">${MU_DENSITY_EQ}</span></p>
       <p class="mu-ask"><strong><span class="tra-nl" data-t="27.3">اقرؤوا النتائج التي حصلت عليها ياسمين في الجدول وحدّدوا: ما المادة الأخفّ؟</span></strong></p>
       ${MU_DENSITY_TABLE}`,
-    content: MU_POPUP_PHOTO('test-density.jpg?v=2026122201ar', 'فتاة في مختبر تضع مكعّبًا على ميزان إلكتروني. أمامها ثلاثة مكعّبات بلاستيكية تحمل ملصقات: بولي بروبيلين، بولي إيثيلين صلب، وبولي كربونات.'),
+    content: MU_POPUP_PHOTO('test-density.jpg?v=2026122202ar', 'فتاة في مختبر تضع مكعّبًا على ميزان إلكتروني. أمامها ثلاثة مكعّبات بلاستيكية تحمل ملصقات: بولي بروبيلين، بولي إيثيلين صلب، وبولي كربونات.'),
     options: [],
     correct: 'pp',
     maxAttempts: 1,

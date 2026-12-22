@@ -145,10 +145,22 @@ function onLineAnswered(map, correct, isLast) {
 }
 
 /* An explicit result for every graded item's 'completed' (xapiItemResult, 20-xapi.js), from
-   XAPI_Q_RESULTS: success = all its questions right, scaled = right / count. */
+   XAPI_Q_RESULTS: success = all its questions right, scaled = right / count - except an item that
+   IS its component's whole promised set (02, 06 and 07: one item, PART_PASS "3 of 4"), whose result
+   is the gate's, the same as the component's (MOE Monday 13741454461 / 13741410809, 22.12.26;
+   the rule of proportion-01 and materials-climate-01). */
+function _itemIsPartSet(item) {
+  var pass = (typeof PART_PASS !== 'undefined') ? PART_PASS : null;
+  if (!pass || !pass.sets) return false;
+  var setKeys = [].concat.apply([], pass.sets);
+  var own = _partQKeys(true).filter(function (k) { return k.split('/')[0] === item; });
+  return own.length > 0 && setKeys.length === own.length &&
+         setKeys.every(function (k) { return own.indexOf(k) !== -1; });
+}
 var XAPI_ITEM_RESULT = {};
 Object.keys((typeof XAPI_EVAL_ITEMS !== 'undefined') ? XAPI_EVAL_ITEMS : {}).forEach(function (item) {
   XAPI_ITEM_RESULT[item] = function () {
+    if (_itemIsPartSet(item)) return partResult();
     var keys = _partQKeys(true).filter(function (k) { return k.split('/')[0] === item; });
     var n = keys.filter(function (k) { return !!XAPI_Q_RESULTS[k]; }).length;
     return { success: keys.length > 0 && n === keys.length, score: { scaled: keys.length ? n / keys.length : 0 } };
