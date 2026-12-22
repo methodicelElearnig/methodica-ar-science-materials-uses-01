@@ -37,7 +37,7 @@ Same code, behaviour, screens (0-28) and seven components as Hebrew; every text 
   Hebrew send, sync its `_unit.json` from Kata and check the `-DryRun` body (Hebrew CLAUDE.md, PR #19; guide, docs PR #46).
 - **Metadata:** Kata is the source of truth once sent; sync Kata → repo, never the other way, and every Kata write / CDN upload
   only on Vadim's word. Patterns: `python -I docs-and-tools/patterns-by-rule.py check|write`.
-- **Cache-busting:** one `?v=` (now `2026122001ar`) on every code reference in all seven pages AND on `XAPI_METADATA_FILE`
+- **Cache-busting:** one `?v=` (now `2026122202ar`) on every code reference in all seven pages AND on `XAPI_METADATA_FILE`
   (guide §9, 14.12.26; write-guard checks it), bumped together with any code or metadata change. Media changed after the
   first deployment gets a new file name.
 - **Porting a later Hebrew change:** `git -C <he repo> format-patch -1 <sha> --stdout -- . ':!metadata'` →
